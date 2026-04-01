@@ -24,7 +24,7 @@ subprojects {
     apply plugin: 'groovy'
     apply plugin: 'maven'
     apply plugin: 'maven-publish'
-    apply plugin: 'bintray'
+    // apply plugin: 'bintray' // disabled - bintray is no longer available
 
     version = rootProject.ext.gitVersion
 
@@ -68,27 +68,15 @@ subprojects {
         }
     }
 
-    bintray {
-        user = project.hasProperty('bintrayUser') ? project.getProperty('bintrayUser') : null
-        key  = project.hasProperty('bintrayKey')  ? project.getProperty('bintrayKey')  : null
-
-        publications = ['mavenJava']
-
-        pkg {
-            userOrg = 'airbnb'
-            repo = 'jars'
-            name = 'plog'
-            licenses = ['Apache-2.0']
-        }
-    }
+    // bintray config disabled - bintray is no longer available
 
     repositories {
         mavenLocal()
-        jcenter()
+        mavenCentral()
     }
 }
 
 buildscript {
-    repositories { jcenter() }
-    dependencies { classpath 'com.jfrog.bintray.gradle:gradle-bintray-plugin:0.3' }
+    repositories { mavenCentral() }
+    // bintray plugin removed - no longer available
 }
