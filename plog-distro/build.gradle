@@ -1,5 +1,5 @@
 apply plugin: 'application'
-apply plugin: 'shadow'
+apply plugin: 'com.github.johnrengelman.shadow'
 
 mainClassName = 'com.airbnb.plog.server.PlogServer'
 
@@ -33,10 +33,10 @@ jar {
     }
 }
 
-shadow {
-    artifactSet {
-        exclude '*:lombok:*'
-        exclude '*:jsr305:*'
+shadowJar {
+    dependencies {
+        exclude(dependency('org.projectlombok:lombok:.*'))
+        exclude(dependency('com.google.code.findbugs:jsr305:.*'))
     }
 }
 
@@ -52,6 +52,10 @@ run {
 }
 
 buildscript {
-    repositories { jcenter() }
-    dependencies { classpath 'com.github.jengelman.gradle.plugins:shadow:0.8' }
+    repositories {
+        mavenCentral()
+        maven { url 'https://jcenter.bintray.com/' }
+        maven { url 'https://plugins.gradle.org/m2/' }
+    }
+    dependencies { classpath 'com.github.jengelman.gradle.plugins:shadow:1.2.4' }
 }
